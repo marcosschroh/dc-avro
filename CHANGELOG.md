@@ -1,3 +1,9 @@
+## 0.14.0 (2026-12-14)
+
+### Fix
+
+- bump dependencies and drop py310 (#312)
+
 ## 0.13.0 (2025-10-16)
 
 ### BREAKING CHANGE
