@@ -33,7 +33,7 @@ jobs:
           architecture: x64
 
       - name: Set Cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         id: cache # name for referring later
         with:
           path: .venv/
@@ -58,7 +58,7 @@ jobs:
           ./scripts/test
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         with:
           env_vars: OS,PYTHON
           fail_ci_if_error: true
