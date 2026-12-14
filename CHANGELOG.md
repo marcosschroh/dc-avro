@@ -1,3 +1,9 @@
+## 0.14.1 (2026-12-14)
+
+### Fix
+
+- **ci**: bump the all-actions-dependencies group with 3 updates (#313)
+
 ## 0.14.0 (2026-12-14)
 
 ### Fix
