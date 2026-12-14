@@ -16,6 +16,7 @@ from .exceptions import InvalidSchema, JsonRequired
 
 try:
     import truststore
+
     truststore.inject_into_ssl()
 except ImportError:
     # truststore is not available, continue without it

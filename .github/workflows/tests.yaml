@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       release:
-        description: 'Release package'
+        description: "Release package"
         required: true
 
 jobs:
@@ -22,47 +22,47 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.10', '3.11', '3.12', '3.13']
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
-    - uses: actions/checkout@v7
-    - name: Setup python
-      uses: actions/setup-python@v7
-      with:
-        cache: "pip"
-        python-version: ${{ matrix.python-version }}
-        architecture: x64
+      - uses: actions/checkout@v7
+      - name: Setup python
+        uses: actions/setup-python@v7
+        with:
+          cache: "pip"
+          python-version: ${{ matrix.python-version }}
+          architecture: x64
 
-    - name: Set Cache
-      uses: actions/cache@v5
-      id: cache  # name for referring later
-      with:
-        path: .venv/
-        # The cache key depends on poetry.lock
-        key: ${{ runner.os }}-cache-${{ hashFiles('poetry.lock') }}
-        restore-keys: |
-          ${{ runner.os }}-cache-
-          ${{ runner.os }}-
-    
-    - name: Install Dependencies
-      # if: steps.cache.outputs.cache-hit != 'true'
-      run: |
-        python -m pip install -U pip poetry
-        poetry --version
-        poetry config --local virtualenvs.in-project true
-        poetry install
-    
-    - name: Test and Lint
-      run: |
-        git config --global user.email "action@github.com"
-        git config --global user.name "GitHub Action"
-        ./scripts/test
-    
-    - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v6
-      with:
-        env_vars: OS,PYTHON
-        fail_ci_if_error: true
-        files: ./coverage.xml
-        name: codecov-umbrella
-        token: ${{ secrets.CODECOV_TOKEN }}
-        verbose: true
+      - name: Set Cache
+        uses: actions/cache@v5
+        id: cache # name for referring later
+        with:
+          path: .venv/
+          # The cache key depends on poetry.lock
+          key: ${{ runner.os }}-cache-${{ hashFiles('poetry.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cache-
+            ${{ runner.os }}-
+
+      - name: Install Dependencies
+        # if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          python -m pip install -U pip poetry
+          poetry --version
+          poetry config --local virtualenvs.in-project true
+          poetry install
+
+      - name: Test and Lint
+        run: |
+          git config --global user.email "action@github.com"
+          git config --global user.name "GitHub Action"
+          ./scripts/test
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v6
+        with:
+          env_vars: OS,PYTHON
+          fail_ci_if_error: true
+          files: ./coverage.xml
+          name: codecov-umbrella
+          token: ${{ secrets.CODECOV_TOKEN }}
+          verbose: true

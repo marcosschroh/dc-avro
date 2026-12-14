@@ -8,9 +8,11 @@ packages = [{include = "dc_avro"}]
 license = "MIT"
 keywords = ["avro", "schemas", "dataclasses", "pydantic", "lint"]
 classifiers = [
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: Implementation :: CPython",
     "Intended Audience :: Developers",
     "Topic :: Software Development :: Libraries :: Application Frameworks",
@@ -19,21 +21,21 @@ classifiers = [
 ]
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 aiofiles = ">=24.1.0,<25.0" # remove this
-httpx = ">=0.23.3,<0.29.0"
+httpx = ">=0.23.3,<0.30.0"
 dataclasses-avroschema = ">=0.57.2"
 typer = {extras = ["all"], version = ">=0.9,<0.21"}
-deepdiff = ">=6.2.3,<9.0.0"
-truststore = {version = "^0.10.1", python = "^3.10"}
+deepdiff = ">=6.2.3,<10.0.0"
+truststore = "^0.10.1"
 
 [tool.poetry.group.dev.dependencies]
 commitizen = "^4.8.3"
-ruff = ">=0.15.15,<0.16"
-mypy = "^1"
+ruff = ">=0.15.15,<0.18"
+mypy = "^2"
 mkdocs = "^1.4.2"
-pytest = ">=7.2,<9.0"
-pytest-cov = ">=4,<7"
+pytest = ">=7.2,<10.0"
+pytest-cov = ">=4,<8"
 mkdocs-material = "^9.6.21"
 types-attrs = "^19.1.0"
 
